@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1f5c">
+<title>AI30 Pty Ltd</title>
+<link rel="icon" href="https://b.s111.com/favicon.ico">
+<link rel="shortcut icon" href="https://b.s111.com/favicon.ico">
+<link rel="apple-touch-icon" href="https://b.s111.com/favicon.ico">
+<style>
+  :root{
+    --navy:#0a1f5c; --navy2:#06133a; --ink:#eaf0ff; --muted:#9fb0dd;
+    --yellow:#ffd60a; --yellow2:#ffb703; --card:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); min-height:100vh;
+    background:radial-gradient(1200px 600px at 10% -10%,#1b3a9a 0%,transparent 60%),
+               radial-gradient(900px 500px at 110% 10%,#3b1b7a 0%,transparent 55%),
+               linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  /* floating sound bars background */
+  .bg-bars{position:fixed;inset:auto 0 0 0;height:140px;display:flex;align-items:flex-end;gap:6px;
+    justify-content:center;opacity:.10;pointer-events:none;z-index:0}
+  .bg-bars span{width:8px;background:var(--yellow);border-radius:4px 4px 0 0;animation:eq 1.6s ease-in-out infinite}
+  @keyframes eq{0%,100%{height:15%}50%{height:100%}}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    background:rgba(6,19,58,.78);border-bottom:1px solid var(--line)}
+  .top{max-width:1200px;margin:0 auto;padding:14px 20px 8px;display:flex;align-items:center;
+    justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:900;
+    color:var(--navy2);background:linear-gradient(135deg,var(--yellow),var(--yellow2));
+    box-shadow:0 0 0 0 rgba(255,214,10,.6);animation:pulse 2.6s infinite;font-size:15px;letter-spacing:-.5px}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,214,10,.55)}70%{box-shadow:0 0 0 14px rgba(255,214,10,0)}100%{box-shadow:0 0 0 0 rgba(255,214,10,0)}}
+  .brand h1{font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.1;letter-spacing:.3px}
+  .brand h1 b{color:var(--yellow)}
+  .brand small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-top:3px}
+  .place{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem}
+  .flag{width:38px;height:38px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 4px 14px rgba(0,0,0,.4);
+    animation:spinIn 1.2s ease-out both}
+  @keyframes spinIn{from{transform:rotate(-180deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+  .marquee{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+  .marquee span{display:inline-block;padding:5px 0 5px 100%;animation:scroll 16s linear infinite}
+  .marquee b{color:var(--yellow);font-weight:600}
+  @keyframes scroll{to{transform:translateX(-100%)}}
+
+  /* ---------- nav ---------- */
+  nav{max-width:1200px;margin:0 auto;padding:8px 12px 12px;display:flex;gap:8px;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    transition:transform .2s,background .25s,color .25s,border-color .25s}
+  nav a:hover{transform:translateY(-2px);border-color:var(--yellow)}
+  nav a.active{background:var(--yellow);color:var(--navy2);border-color:var(--yellow);
+    box-shadow:0 6px 20px rgba(255,214,10,.35)}
+  @media (min-width:1000px){nav{justify-content:center;flex-wrap:wrap}}
+
+  /* ---------- main ---------- */
+  main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:34px 20px 80px}
+  .section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+  .section-head p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:170px;
+    opacity:0;transform:translateY(18px);animation:rise .55s ease forwards;
+    transition:transform .25s,border-color .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(255,214,10,.6);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .card .tag{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--yellow)}
+  .card h3{font-size:1.25rem;line-height:1.25;margin-top:6px}
+
+  .play{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+    background:var(--yellow);color:#111;font-weight:800;padding:13px 18px;border-radius:12px;
+    position:relative;overflow:hidden;transition:transform .2s,background .2s}
+  .play:hover{transform:scale(1.04);background:#ffe14d}
+  .play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);
+    animation:shine 3s infinite}
+  @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+  .play svg{width:20px;height:20px}
+  .play.soon{background:rgba(255,214,10,.18);color:var(--yellow);cursor:default}
+  .play.soon::after{display:none}
+  .play.soon:hover{transform:none}
+
+  /* ---------- coming soon ---------- */
+  .soon-wrap{display:grid;place-items:center;text-align:center;padding:40px 10px}
+  .orbit{position:relative;width:min(260px,70vw);aspect-ratio:1}
+  .orbit .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,214,10,.55);animation:rot 14s linear infinite}
+  .orbit .ring.r2{inset:14%;border:2px solid rgba(255,255,255,.12);border-top-color:var(--yellow);animation:rot 3s linear infinite reverse}
+  .orbit .core{position:absolute;inset:28%;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 30% 30%,#ffe66d,var(--yellow2));box-shadow:0 0 50px rgba(255,214,10,.45);
+    animation:float 3s ease-in-out infinite}
+  .orbit .core svg{width:52%;height:52%}
+  .orbit .dot{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .soon-wrap h3{margin-top:28px;font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:2px}
+  .soon-wrap h3 .yr{color:var(--yellow);display:inline-block;animation:bounce 1.8s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}60%{transform:translateY(0)}}
+  .soon-wrap p{color:var(--muted);margin-top:10px;max-width:440px}
+
+  .fade{animation:fadeIn .45s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:.8rem;padding:24px 16px 40px;border-top:1px solid var(--line)}
+
+  @media (max-width:560px){
+    .top{padding:10px 14px 6px}
+    .logo{width:40px;height:40px;font-size:13px}
+    .flag{width:32px;height:32px}
+    main{padding:24px 14px 70px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="bg-bars" id="bars"></div>
+
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">AI30</div>
+      <div>
+        <h1><b>AI30</b> Pty Ltd</h1>
+        <small>corporation · Audio Books</small>
+      </div>
+    </div>
+    <div class="place">
+      <svg class="flag" viewBox="0 0 100 100" aria-label="Australian flag">
+        <defs><clipPath id="uj"><rect width="50" height="50"/></clipPath></defs>
+        <rect width="100" height="100" fill="#012169"/>
+        <g clip-path="url(#uj)">
+          <path d="M0,0 L50,50 M50,0 L0,50" stroke="#fff" stroke-width="10"/>
+          <path d="M0,0 L50,50 M50,0 L0,50" stroke="#C8102E" stroke-width="3.5"/>
+          <path d="M25,0 V50 M0,25 H50" stroke="#fff" stroke-width="12"/>
+          <path d="M25,0 V50 M0,25 H50" stroke="#C8102E" stroke-width="7"/>
+        </g>
+        <g fill="#fff" id="stars"></g>
+      </svg>
+      <span>Sydney</span>
+    </div>
+  </div>
+  <div class="marquee"><span>✦ all created by <b>Branko Petrusevski MSc</b> ✦ AI30 Pty Ltd · Audio Books · Sydney, Australia ✦</span></div>
+  <nav id="nav"></nav>
+</header>
+
+<main id="main"></main>
+
+<footer>© <span id="yr"></span> AI30 Pty Ltd · Sydney, Australia · All created by Branko Petrusevski MSc</footer>
+
+<script>
+  // ---------- data ----------
+  const CATS = ["Biography","Mystery","Fiction","Health","Humor","Politics","Psychology","Romance","Science","Thriller"];
+  const BOOKS = {
+    Fiction: [
+      {t:"ARE WE ALONE", id:"yuH6kQW_Eps"},
+      {t:"THE CONFLICT THEORY", id:"-yg91ng_a5k"}
+    ],
+    Science: [
+      {t:"NO BIG BANG", id:"7wSy2zKDfSI"},
+      {t:"QUANTUM MECHANICS", id:"j5dhK0K0DZs"},
+      {t:"UNIFIED FORMULA", id:"12e2EaxORTM"},
+      {t:"UNIVERSE", id:"5E1G4qC25oU"}
+    ],
+    Psychology: [
+      {t:"SILENT DABAGE", id:"-luw27iMydY"}
+    ],
+    Biography: [
+      {t:"My Biography Branko Petrusevski"},
+      {t:"Father Instructions"}
+    ]
+  };
+
+  // ---------- flag stars ----------
+  function star(cx,cy,R,n){
+    const r=R*(n===7?0.44:0.4), pts=[];
+    for(let i=0;i<n*2;i++){
+      const a=Math.PI/n*i-Math.PI/2, rad=i%2?r:R;
+      pts.push((cx+rad*Math.cos(a)).toFixed(2)+","+(cy+rad*Math.sin(a)).toFixed(2));
+    }
+    return `<polygon points="${pts.join(" ")}"/>`;
+  }
+  document.getElementById("stars").innerHTML =
+    star(25,75,11,7) + star(74,20,6,7) + star(60,48,6,7) + star(88,42,6,7) + star(74,84,6,7) + star(80,60,3,5);
+
+  // ---------- background bars ----------
+  const bars=document.getElementById("bars");
+  for(let i=0;i<60;i++){const s=document.createElement("span");s.style.animationDelay=(Math.random()*-1.6)+"s";s.style.animationDuration=(1+Math.random()*1.4)+"s";bars.appendChild(s);}
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  // ---------- nav ----------
+  const nav=document.getElementById("nav");
+  nav.innerHTML=CATS.map(c=>`<a href="#${c}" data-cat="${c}">${c}</a>`).join("");
+
+  const playIcon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const headIcon='<svg viewBox="0 0 24 24" fill="#06133a"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>';
+  const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+  function comingSoon(cat){
+    return `<div class="soon-wrap fade">
+      <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="dot" style="animation:rot 6s linear infinite;transform-origin:6px calc(min(260px,70vw)/2 + 6px)"></div>
+      <div class="core">${headIcon}</div></div>
+      <h3>COMING SOON <span class="yr">2027</span></h3>
+      <p>New ${esc(cat)} audio books from AI30 are on their way. Stay tuned.</p>
+    </div>`;
+  }
+
+  function render(cat){
+    if(!CATS.includes(cat)) cat="Fiction";
+    nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.dataset.cat===cat));
+    const active=nav.querySelector("a.active"); if(active) active.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+    const items=BOOKS[cat]||[];
+    const main=document.getElementById("main");
+    if(!items.length){ main.innerHTML=`<div class="section-head fade"><h2>${cat}</h2></div>`+comingSoon(cat); return; }
+    main.innerHTML=`<div class="section-head fade"><h2>${cat}</h2><p>${items.length} audio book${items.length>1?"s":""}</p></div>
+      <div class="grid">${items.map((b,i)=>`
+        <div class="card" style="animation-delay:${i*0.09}s">
+          <div><div class="tag">${cat} · Audio Book</div><h3>${esc(b.t)}</h3></div>
+          ${b.id
+            ? `<a class="play" href="https://www.youtube.com/watch?v=${b.id}" target="_blank" rel="noopener">${playIcon} Play · Watch on YouTube</a>`
+            : `<span class="play soon">Coming soon 2027</span>`}
+        </div>`).join("")}</div>`;
+  }
+
+  window.addEventListener("hashchange",()=>render(decodeURIComponent(location.hash.slice(1))));
+  render(decodeURIComponent(location.hash.slice(1)) || "Fiction");
+</script>
+</body>
+</html>
