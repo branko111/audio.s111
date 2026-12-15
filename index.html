@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a1f5c">
 <title>AI30 Pty Ltd</title>
-<link rel="icon" href="https://b.s111.com/favicon.ico">
-<link rel="shortcut icon" href="https://b.s111.com/favicon.ico">
-<link rel="apple-touch-icon" href="https://b.s111.com/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1f5c'/%3E%3Cpath d='M12 25h9l13-11v36L21 39h-9z' fill='%23ffd60a'/%3E%3Cpath d='M41 24a11 11 0 0 1 0 16M46 18a19 19 0 0 1 0 28' fill='none' stroke='%23ffd60a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1f5c'/%3E%3Cpath d='M12 25h9l13-11v36L21 39h-9z' fill='%23ffd60a'/%3E%3Cpath d='M41 24a11 11 0 0 1 0 16M46 18a19 19 0 0 1 0 28' fill='none' stroke='%23ffd60a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1f5c'/%3E%3Cpath d='M12 25h9l13-11v36L21 39h-9z' fill='%23ffd60a'/%3E%3Cpath d='M41 24a11 11 0 0 1 0 16M46 18a19 19 0 0 1 0 28' fill='none' stroke='%23ffd60a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
     --navy:#0a1f5c; --navy2:#06133a; --ink:#eaf0ff; --muted:#9fb0dd;
@@ -161,70 +161,77 @@
 <footer>© <span id="yr"></span> AI30 Pty Ltd · Sydney, Australia · All created by Branko Petrusevski MSc</footer>
 
 <script>
+(function(){
   // ---------- data ----------
   const CATS = ["Biography","Mystery","Fiction","Health","Humor","Politics","Psychology","Romance","Science","Thriller"];
   const BOOKS = {
     Fiction: [
-      {t:"ARE WE ALONE", id:"yuH6kQW_Eps"},
-      {t:"THE CONFLICT THEORY", id:"-yg91ng_a5k"}
+      {t:"ARE WE ALONE", id:"UgATSQlCIRg"},
+      {t:"THE CONFLICT THEORY", id:"wDuZrxoNGww"}
     ],
     Science: [
-      {t:"NO BIG BANG", id:"7wSy2zKDfSI"},
-      {t:"QUANTUM MECHANICS", id:"j5dhK0K0DZs"},
-      {t:"UNIFIED FORMULA", id:"12e2EaxORTM"},
-      {t:"UNIVERSE", id:"5E1G4qC25oU"}
+      {t:"NO BIG BANG", id:"7Sk0KPmH6cE"},
+      {t:"QUANTUM MECHANICS", id:"gBufmdzQRbM"},
+      {t:"UNIFIED FORMULA", id:"GddZNj8Qj-k"},
+      {t:"UNIVERSE", id:"GDuXADzdcOA"}
     ],
     Psychology: [
       {t:"SILENT DAMAGE", id:"-luw27iMydY"}
     ],
     Biography: [
-      {t:"My Biography Branko Petrusevski"},
-      {t:"Father Instructions"}
+      {t:"AUTOBIOGRAPHY", id:"QhNRbXbJbPs"}
+    ],
+    Mystery: [
+      {t:"SHORT MAN GREAT LEADERS HIGH IQ MISTERY RESOLVED", id:"GqSrUeB1zTM"}
     ]
   };
+  const DEFAULT = "Fiction";
+
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>';
+  const speakerIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#06133a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#06133a"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
   // ---------- flag stars ----------
-  function star(cx,cy,R,n){
-    const r=R*(n===7?0.44:0.4), pts=[];
-    for(let i=0;i<n*2;i++){
-      const a=Math.PI/n*i-Math.PI/2, rad=i%2?r:R;
-      pts.push((cx+rad*Math.cos(a)).toFixed(2)+","+(cy+rad*Math.sin(a)).toFixed(2));
+  function star(cx, cy, R, r, n){
+    const pts = [];
+    for (let i = 0; i < n * 2; i++){
+      const rad = i % 2 ? r : R;
+      const a = Math.PI * i / n - Math.PI / 2;
+      pts.push((cx + rad * Math.cos(a)).toFixed(2) + "," + (cy + rad * Math.sin(a)).toFixed(2));
     }
-    return `<polygon points="${pts.join(" ")}"/>`;
+    return '<polygon points="' + pts.join(" ") + '"></polygon>';
   }
   document.getElementById("stars").innerHTML =
-    star(25,75,11,7) + star(74,20,6,7) + star(60,48,6,7) + star(88,42,6,7) + star(74,84,6,7) + star(80,60,3,5);
+    star(25, 75, 11, 4.84, 7) +
+    star(74, 18, 4, 1.76, 7) +
+    star(60, 46, 4, 1.76, 7) +
+    star(88, 40, 4, 1.76, 7) +
+    star(74, 82, 4, 1.76, 7) +
+    star(80, 54, 2.6, 1.1, 5);
 
-  // ---------- background bars ----------
-  const bars=document.getElementById("bars");
-  for(let i=0;i<60;i++){const s=document.createElement("span");s.style.animationDelay=(Math.random()*-1.6)+"s";s.style.animationDuration=(1+Math.random()*1.4)+"s";bars.appendChild(s);}
-  document.getElementById("yr").textContent=new Date().getFullYear();
+  // ---------- sound bars ----------
+  const bars = document.getElementById("bars");
+  let bh = "";
+  for (let i = 0; i < 60; i++){
+    bh += '<span style="animation-delay:' + (-Math.random() * 0.8).toFixed(3) + 's;animation-duration:' + (1.2 + Math.random() * 1.2).toFixed(3) + 's"></span>';
+  }
+  bars.innerHTML = bh;
 
   // ---------- nav ----------
-  const nav=document.getElementById("nav");
-  nav.innerHTML=CATS.map(c=>`<a href="#${c}" data-cat="${c}">${c}</a>`).join("");
+  const nav = document.getElementById("nav");
+  nav.innerHTML = CATS.map(c => '<a href="#' + c + '" data-cat="' + c + '">' + c + '</a>').join("");
 
-  const playIcon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-  const headIcon='<svg viewBox="0 0 24 24" fill="#06133a"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>';
-  const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-
-  function comingSoon(cat){
-    return `<div class="soon-wrap fade">
-      <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="dot" style="animation:rot 6s linear infinite;transform-origin:6px calc(min(260px,70vw)/2 + 6px)"></div>
-      <div class="core">${headIcon}</div></div>
-      <h3>COMING SOON <span class="yr">2027</span></h3>
-      <p>New ${esc(cat)} audio books from AI30 are on their way. Stay tuned.</p>
-    </div>`;
-  }
-
+  // ---------- render ----------
+  const main = document.getElementById("main");
   function render(cat){
-    if(!CATS.includes(cat)) cat="Fiction";
-    nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.dataset.cat===cat));
-    const active=nav.querySelector("a.active"); if(active) active.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
-    const items=BOOKS[cat]||[];
-    const main=document.getElementById("main");
-    if(!items.length){ main.innerHTML=`<div class="section-head fade"><h2>${cat}</h2></div>`+comingSoon(cat); return; }
-    main.innerHTML=`<div class="section-head fade"><h2>${cat}</h2><p>${items.length} audio book${items.length>1?"s":""}</p></div>
+    if (!CATS.includes(cat)) cat = DEFAULT;
+    nav.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.cat === cat));
+    const active = nav.querySelector("a.active");
+    if (active && active.scrollIntoView) active.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+    const items = BOOKS[cat] || [];
+    if (items.length){
+      main.innerHTML = `<div class="section-head fade"><h2>${cat}</h2><p>${items.length} audio book${items.length>1?"s":""}</p></div>
       <div class="grid">${items.map((b,i)=>`
         <div class="card" style="animation-delay:${i*0.09}s">
           <div><div class="tag">${cat} · Audio Book</div><h3>${esc(b.t)}</h3></div>
@@ -232,10 +239,22 @@
             ? `<a class="play" href="https://www.youtube.com/watch?v=${b.id}" target="_blank" rel="noopener">${playIcon} Play · Watch on YouTube</a>`
             : `<span class="play soon">Coming soon 2027</span>`}
         </div>`).join("")}</div>`;
+    } else {
+      main.innerHTML = `<div class="section-head fade"><h2>${cat}</h2></div>
+      <div class="soon-wrap fade">
+        <div class="orbit"><div class="ring"><div class="dot"></div></div><div class="ring r2"></div><div class="core">${speakerIcon}</div></div>
+        <h3>COMING SOON <span class="yr">2027</span></h3>
+        <p>New ${cat} audio books from AI30 are on their way. Stay tuned.</p>
+      </div>`;
+    }
   }
 
-  window.addEventListener("hashchange",()=>render(decodeURIComponent(location.hash.slice(1))));
-  render(decodeURIComponent(location.hash.slice(1)) || "Fiction");
+  function fromHash(){ return decodeURIComponent((location.hash || "").slice(1)) || DEFAULT; }
+  window.addEventListener("hashchange", () => render(fromHash()));
+  render(fromHash());
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
